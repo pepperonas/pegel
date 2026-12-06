@@ -4,6 +4,21 @@ Alle nennenswerten Änderungen an Pegel. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.2] - 2026-12-06
+
+### Behoben
+
+- **Dein Klang geht nicht mehr verloren, und das Handy wird nicht mehr von selbst leiser.** Jede
+  Ausgabe behält jetzt ihren eigenen letzten Klang: Wechselst du auf ein anderes Gerät und zurück –
+  oder startet das Handy neu und Bluetooth verbindet sich erst später –, kommt der Klang wieder, mit
+  dem du sie verlassen hast, auch mit ungespeicherten Änderungen. Bisher konnte ein Gerät mit Profil
+  einen Klang ohne Profil ersetzen, und der kam nie zurück.
+- **Ein Klangvorschlag lässt Loudness, Bass und die anderen Effekte an.** Ein Vorschlag ersetzt nur
+  noch die Equalizer-Kurve; bisher schaltete er alle Effekte aus, und das Handy wurde spürbar leiser.
+- **Änderungen auf einem Gerät landen nicht mehr im Profil eines anderen Geräts** (seit 1.1.1
+  speicherte ein Gerätewechsel Änderungen in das gerade aktive Profil). Pegel schreibt nicht mehr
+  ungefragt in ein Profil.
+
 ## [1.1.1] - 2026-11-26
 
 ### Behoben

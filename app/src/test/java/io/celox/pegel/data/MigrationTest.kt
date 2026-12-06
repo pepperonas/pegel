@@ -53,6 +53,9 @@ class MigrationTest {
             val devices = room.devices().all().associateBy { it.key }
             assertEquals(DeviceEntity("BLUETOOTH:Buds", "Buds", 7, 5, null, null), devices["BLUETOOTH:Buds"])
             assertNull(devices.getValue("SPEAKER").profileId)
+            // version 3: no device has a remembered sound yet, so the first switch behaves as before
+            assertNull(devices.getValue("BLUETOOTH:Buds").soundJson)
+            assertEquals(false, devices.getValue("BLUETOOTH:Buds").soundModified)
             assertEquals("Loud", room.profiles().byId(7)?.name)
             room.devices().upsert(devices.getValue("SPEAKER").copy(type = "PHONE_SPEAKER", suggestion = "done"))
             assertEquals("done", room.devices().byKey("SPEAKER")?.suggestion)

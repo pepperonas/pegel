@@ -89,7 +89,7 @@
     <string name="profiles_delete_text">Devices that use this profile will no longer change the sound automatically.</string>
     <string name="profiles_bound_to">Automatic for %1$s</string>
     <string name="devices_section">Automatic per device</string>
-    <string name="devices_hint">Pick a profile for an output. Pegel applies it when that output becomes active. New devices appear here once they were connected while Pegel is on.</string>
+    <string name="devices_hint">Pick a profile for an output. Pegel applies it when that output becomes active. Every output also keeps its own last sound: switch back to it and the sound you left it with returns. New devices appear here once they were connected while Pegel is on.</string>
     <string name="devices_same_name_hint">Devices of the same model share one entry.</string>
     <string name="devices_connected">Connected</string>
     <string name="devices_no_profile">No profile</string>
@@ -241,7 +241,7 @@
     <string name="suggest_measured_by">Measured by %1$s</string>
     <string name="devices_suggest">Suggest a sound…</string>
     <string name="help_suggest_title">Where the suggested sound comes from</string>
-    <string name="help_suggest_text">For headphones Pegel ships corrections from the AutoEq project: about 6,000 models, each measured by someone and turned into a curve for Pegel\'s ten bands. Pegel recognises headphones by their Bluetooth name; if yours are named differently, search the model.\n\nFor speakers, cars and the phone\'s own speaker nobody publishes such measurements. There Pegel offers its own starting curve for the kind of device – a sensible start, not a measurement. Every suggestion becomes a normal profile that you can change or delete.</string>
+    <string name="help_suggest_text">For headphones Pegel ships corrections from the AutoEq project: about 6,000 models, each measured by someone and turned into a curve for Pegel\'s ten bands. Pegel recognises headphones by their Bluetooth name; if yours are named differently, search the model.\n\nFor speakers, cars and the phone\'s own speaker nobody publishes such measurements. There Pegel offers its own starting curve for the kind of device – a sensible start, not a measurement. A suggestion replaces the equalizer curve only – loudness, bass and the other effects stay as they were. Every suggestion becomes a normal profile that you can change or delete.</string>
     <string name="help_samsung_title">Samsung: two equalizers at once</string>
     <string name="help_samsung_text">Galaxy phones bring their own sound effects (Settings › Sounds and vibration › Sound quality and effects: Dolby Atmos, Equalizer, Adapt Sound). They work in addition to Pegel. If it sounds doubled, harsh or distorted, switch them off there and let Pegel do the shaping alone.</string>
     <string name="about_autoeq">Headphone corrections come from AutoEq by Jaakko Pasanen, built on measurements by oratory1990, crinacle, Rtings and others.</string>

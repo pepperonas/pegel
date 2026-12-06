@@ -110,13 +110,15 @@ class AutoApplyTest {
         repo.update { it.copy(loudnessOn = true, virtualizerOn = true) }
 
         assertNull(auto.onActiveDevice(speaker))
-        assertNull(auto.onActiveDevice(buds))
+        // the buds bring back the sound they were left with, unsaved changes included
+        assertEquals("Loud", auto.onActiveDevice(buds)!!.name)
+        assertEquals(true, repo.modified.value)
         assertEquals(true, repo.state.value.loudnessOn)
         assertEquals(true, repo.state.value.virtualizerOn)
     }
 
     @Test
-    fun `switching to another device saves edits to the previous profile so they survive returning`() = runBlocking {
+    fun `edits to a device profile survive a visit to another device`() = runBlocking {
         val budsProfile = profile("Buds", 6f)
         val speakerProfile = profile("Speaker", -3f)
         repo.bindDevice(buds.key, budsProfile)

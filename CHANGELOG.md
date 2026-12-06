@@ -4,6 +4,22 @@ All notable changes to Pegel. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] - 2026-12-06
+
+### Fixed
+
+- **Your sound no longer gets lost, and the phone no longer turns quieter on its own.** Every
+  output now keeps its own last sound: when you switch to another device and back — or the phone
+  restarts and Bluetooth connects only later — the sound you left it with comes back, unsaved
+  changes included. Before, a device with a profile could replace a sound that had no profile,
+  and it never came back.
+- **Taking a sound suggestion keeps loudness, bass and the other effects.** A suggestion now
+  replaces the equalizer curve only; before it switched every effect off, which made the phone
+  noticeably quieter.
+- **Changes made on one device no longer end up in another device's profile** (since 1.1.1,
+  switching devices saved edits into whichever profile was active). Pegel no longer writes to a
+  profile without being asked.
+
 ## [1.1.1] - 2026-11-26
 
 ### Fixed

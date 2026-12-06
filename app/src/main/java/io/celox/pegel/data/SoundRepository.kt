@@ -173,7 +173,28 @@ class SoundRepository private constructor(
     /** Remembers an output device so a profile can be bound to it; keeps an existing binding. */
     suspend fun seeDevice(key: String, label: String) = lock.withLock {
         val old = db.devices().byKey(key)
-        db.devices().upsert(DeviceEntity(key, label, old?.profileId, now(), old?.type, old?.suggestion))
+        db.devices().upsert(old?.copy(label = label, lastSeen = now()) ?: DeviceEntity(key, label, null, now()))
+    }
+
+    /** Keeps the sound in use as [key]'s own, for when that output is active again. */
+    suspend fun rememberSoundFor(key: String) = lock.withLock {
+        val active = _active.value
+        editDevice(key, key) {
+            it.copy(soundJson = SoundStateJson.encode(_state.value), soundProfileId = active?.id, soundModified = _modified.value)
+        }
+    }
+
+    /**
+     * Brings back the sound [key] last played with. Unchanged profiles are read again, so what was
+     * saved to them in the meantime counts. Null when the device has no remembered sound.
+     */
+    suspend fun restoreSoundFor(key: String): Profile? = lock.withLock {
+        val row = db.devices().byKey(key) ?: return@withLock null
+        val state = row.soundJson?.let(SoundStateJson::decode) ?: return@withLock null
+        val profile = row.soundProfileId?.let { db.profiles().byId(it) }?.toProfile()
+        if (profile != null && !row.soundModified) setWorking(profile.state, profile)
+        else setWorking(state, profile)
+        profile
     }
 
     suspend fun bindDevice(key: String, profileId: Long?) = lock.withLock {
@@ -196,7 +217,7 @@ class SoundRepository private constructor(
     }
 
     /**
-     * Takes a suggested curve: a new profile that holds the curve and nothing else, bound to the
+     * Takes a suggested curve: a new profile with the curve and the current effects, bound to the
      * device and loaded. A taken name gets a number — a suggestion must not fail on a name.
      */
     suspend fun applySuggestion(
@@ -208,7 +229,9 @@ class SoundRepository private constructor(
         var name = base
         var n = 2
         while (db.profiles().byName(name) != null) name = "${base.take(NAME_MAX - 4).trim()} ${n++}"
-        val state = SoundState(gainsDb = gainsDb, presetId = null).normalized()
+        // The curve replaces the equalizer and nothing else: loudness, bass and the other effects
+        // the user had stay (field report 2026-12-06 — switching them off made the phone quieter).
+        val state = _state.value.copy(eqOn = true, gainsDb = gainsDb, presetId = null).normalized()
         val id = db.profiles().insert(ProfileEntity(name = name, stateJson = SoundStateJson.encode(state), updatedAt = now()))
         editDevice(key, label) { it.copy(profileId = id, suggestion = SUGGESTION_DONE) }
         if (load) {
@@ -219,6 +242,8 @@ class SoundRepository private constructor(
     }
 
     suspend fun forgetDevice(key: String) = db.devices().delete(key)
+
+    suspend fun deviceRow(key: String): DeviceEntity? = db.devices().byKey(key)
 
     suspend fun profileForDevice(key: String): Profile? =
         db.devices().byKey(key)?.profileId?.let { db.profiles().byId(it) }?.toProfile()

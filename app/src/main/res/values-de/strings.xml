@@ -88,7 +88,7 @@
     <string name="profiles_delete_text">Geräte, die dieses Profil nutzen, ändern den Klang dann nicht mehr automatisch.</string>
     <string name="profiles_bound_to">Automatisch für %1$s</string>
     <string name="devices_section">Automatisch je Gerät</string>
-    <string name="devices_hint">Wähle ein Profil für eine Ausgabe. Pegel wendet es an, sobald diese Ausgabe aktiv wird. Neue Geräte erscheinen hier, nachdem sie bei eingeschaltetem Pegel verbunden waren.</string>
+    <string name="devices_hint">Wähle ein Profil für eine Ausgabe. Pegel wendet es an, sobald diese Ausgabe aktiv wird. Außerdem behält jede Ausgabe ihren letzten Klang: Wechselst du zurück, kommt der Klang wieder, mit dem du sie verlassen hast. Neue Geräte erscheinen hier, nachdem sie bei eingeschaltetem Pegel verbunden waren.</string>
     <string name="devices_same_name_hint">Geräte desselben Modells teilen sich einen Eintrag.</string>
     <string name="devices_connected">Verbunden</string>
     <string name="devices_no_profile">Kein Profil</string>
@@ -240,7 +240,7 @@
     <string name="suggest_measured_by">Gemessen von %1$s</string>
     <string name="devices_suggest">Klang vorschlagen…</string>
     <string name="help_suggest_title">Woher der vorgeschlagene Klang kommt</string>
-    <string name="help_suggest_text">Für Kopfhörer bringt Pegel Korrekturen aus dem Projekt AutoEq mit: rund 6.000 Modelle, jedes von jemandem vermessen und in eine Kurve für Pegels zehn Bänder umgerechnet. Pegel erkennt Kopfhörer am Bluetooth-Namen; heißt deiner anders, suche das Modell.\n\nFür Lautsprecher, Autos und den Lautsprecher des Handys veröffentlicht niemand solche Messungen. Dort bietet Pegel eine eigene Startkurve für die Art des Geräts an – ein sinnvoller Anfang, keine Messung. Jeder Vorschlag wird ein normales Profil, das du ändern oder löschen kannst.</string>
+    <string name="help_suggest_text">Für Kopfhörer bringt Pegel Korrekturen aus dem Projekt AutoEq mit: rund 6.000 Modelle, jedes von jemandem vermessen und in eine Kurve für Pegels zehn Bänder umgerechnet. Pegel erkennt Kopfhörer am Bluetooth-Namen; heißt deiner anders, suche das Modell.\n\nFür Lautsprecher, Autos und den Lautsprecher des Handys veröffentlicht niemand solche Messungen. Dort bietet Pegel eine eigene Startkurve für die Art des Geräts an – ein sinnvoller Anfang, keine Messung. Ein Vorschlag ersetzt nur die Equalizer-Kurve – Loudness, Bass und die anderen Effekte bleiben, wie sie waren. Jeder Vorschlag wird ein normales Profil, das du ändern oder löschen kannst.</string>
     <string name="help_samsung_title">Samsung: zwei Equalizer gleichzeitig</string>
     <string name="help_samsung_text">Galaxy-Handys bringen eigene Klangeffekte mit (Einstellungen › Töne und Vibration › Tonqualität und Effekte: Dolby Atmos, Equalizer, Adapt Sound). Sie wirken zusätzlich zu Pegel. Klingt es doppelt, scharf oder verzerrt, schalte sie dort aus und lass Pegel allein formen.</string>
     <string name="about_autoeq">Die Kopfhörer-Korrekturen stammen aus AutoEq von Jaakko Pasanen und beruhen auf Messungen von oratory1990, crinacle, Rtings und anderen.</string>

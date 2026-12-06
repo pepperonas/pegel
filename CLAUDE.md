@@ -111,7 +111,7 @@ knows, otherwise a question what the device is and Pegel's own starting curve fo
   that look measured.
 - The card must not wait for the table: `suggestionFor(…, catalog = null)` offers what does not
   need it. Parsing takes seconds on a slow device.
-- Room is at version 2 (`devices.type`, `devices.suggestion`); `MigrationTest` builds version 1 from
+- Room is at version 3 (`devices.type`, `devices.suggestion`, the remembered `sound*` columns); `MigrationTest` builds version 1 from
   the checked-in schema. Every schema change needs a migration in `PegelDatabase.MIGRATIONS`.
 - Verified on the emulator: card, apply, the dialog from the device row, update from 1.0.1. **Not
   verified:** anything with a Bluetooth device (the emulator has none) — recognition by name, the
@@ -212,6 +212,15 @@ UI (Compose) ──update()──▶ SoundRepository ──state/settings──�
   card shows it instead. Not verified by ear or measurement.
 - **No reverb on the global mix.** There it is an auxiliary effect and would be a switch that does
   nothing, so the chain reports it unavailable and the card says why.
+- **Every output keeps its own last sound (1.1.2).** Leaving an output stores the sound in use on
+  its device row (`soundJson`, `soundProfileId`, `soundModified`); coming back restores it — an
+  unchanged profile is read again, unsaved changes come back as unsaved changes, and a profile bound
+  since the device was left wins. A device never left keeps the sound in use (or loads its bound
+  profile). **Nothing writes into a profile without the user** — 1.1.1 saved edits into whatever
+  profile was active and so wrote speaker tweaks into the JBL profile. Field report 2026-12-06:
+  "settings reset, phone quieter" came from sounds without a profile being replaced by a bound
+  device's profile (also at boot, when Bluetooth connects after the speaker) and from suggestions
+  that switched every effect off. A suggestion replaces the equalizer curve only.
 - **The update switch lives in `UpdateCheckStore`**, not in `Settings` — the worker reads it
   synchronously, and it does not belong in a backup file. It is on by default (user decision
   2026-11-15); off means no work is enqueued and nothing is asked (`UpdatePolicy`, pinned).

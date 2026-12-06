@@ -55,6 +55,15 @@ data class DeviceEntity(
     val type: String? = null,
     /** "done" or "dismissed" once the user answered Pegel's suggestion for this device. */
     val suggestion: String? = null,
+    /**
+     * The sound this device last played with (a SoundState as JSON), taken when another output
+     * became active — what comes back when this device does. Null until the device was left once.
+     */
+    val soundJson: String? = null,
+    /** The profile that sound belonged to. No foreign key: a deleted profile just leaves the sound. */
+    val soundProfileId: Long? = null,
+    /** Whether that sound had unsaved changes to [soundProfileId]. */
+    @ColumnInfo(defaultValue = "0") val soundModified: Boolean = false,
 )
 
 @Dao
@@ -94,7 +103,7 @@ interface DeviceDao {
 
 @Database(
     entities = [ProfileEntity::class, PresetEntity::class, DeviceEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class PegelDatabase : RoomDatabase() {
@@ -110,7 +119,15 @@ abstract class PegelDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE devices ADD COLUMN soundJson TEXT")
+                db.execSQL("ALTER TABLE devices ADD COLUMN soundProfileId INTEGER")
+                db.execSQL("ALTER TABLE devices ADD COLUMN soundModified INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         /** Every step from the first shipped version on — a user's profiles must survive an update. */
-        val MIGRATIONS = arrayOf<Migration>(MIGRATION_1_2)
+        val MIGRATIONS = arrayOf<Migration>(MIGRATION_1_2, MIGRATION_2_3)
     }
 }

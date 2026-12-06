@@ -53,8 +53,9 @@ class DeviceSuggestionRepoTest {
         val profile = repo.profiles.first().single()
         assertEquals(id, profile.id)
         assertEquals("JBL Charge 4", profile.name)
-        // a device profile starts clean: the curve and nothing else
-        assertEquals(SoundState(gainsDb = gains, presetId = null), profile.state)
+        // the curve replaces the equalizer; the effects the user had stay (field report 2026-12-06:
+        // a suggestion that switched loudness and bass off made the phone quieter)
+        assertEquals(SoundState(gainsDb = gains, presetId = null, bassOn = true), profile.state)
         assertEquals(profile.state, repo.state.value)
         assertEquals(profile.id, repo.activeProfile.value?.id)
         assertEquals(profile.id, device().profileId)
