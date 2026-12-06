@@ -29,7 +29,7 @@
       "Loudness that pushes the gain into a limiter instead of clipping",
       "Virtualizer, optional reverb (rooms, halls, plate) and left/right balance",
       "Profiles: the whole sound under a name — load, save, rename, delete, discard changes",
-      "A profile per output device: speaker, wired headphones, USB audio, each Bluetooth device",
+      "A profile per output device: speaker, wired headphones, USB audio, each Bluetooth device — each output keeps its last sound",
       "Suggests a sound for each new output: measured corrections for about 6,000 headphone models from the AutoEq project, recognised by Bluetooth name or found by search, and a starting curve by kind of device for speakers, cars and the phone speaker",
       "Works on the global mix and on audio sessions announced by music players, switchable in Settings",
       "A status line that always says what the effects are attached to",

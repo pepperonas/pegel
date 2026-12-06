@@ -132,7 +132,7 @@
    "Loudness that pushes the gain into a limiter instead of clipping",
    "Virtualizer, optional reverb (rooms, halls, plate) and left/right balance",
    "Profiles: the whole sound under a name — load, save, rename, delete, discard changes",
-   "A profile per output device: speaker, wired headphones, USB audio, each Bluetooth device",
+   "A profile per output device: speaker, wired headphones, USB audio, each Bluetooth device — each output keeps its last sound",
    "Suggests a sound for each new output: measured corrections for about 6,000 headphone models from the AutoEq project, recognised by Bluetooth name or found by search, and a starting curve by kind of device for speakers, cars and the phone speaker",
    "Works on the global mix and on audio sessions announced by music players, switchable in Settings",
    "A status line that always says what the effects are attached to",
@@ -232,11 +232,11 @@
      "fr": "Des profils qui suivent votre casque"
     },
     "p": {
-     "en": "Save the whole sound under a name and give each output its own: speaker, wired, USB, every Bluetooth device. Plug in or connect, and Pegel loads the right one.",
-     "de": "Speichere den ganzen Klang unter einem Namen und gib jedem Ausgang seinen eigenen: Lautsprecher, Kabel, USB, jedes Bluetooth-Gerät. Einstecken oder verbinden – Pegel lädt das passende Profil.",
-     "es": "Guarda todo el sonido con un nombre y da a cada salida el suyo: altavoz, cable, USB, cada dispositivo Bluetooth. Conecta, y Pegel carga el adecuado.",
-     "it": "Salva l'intero suono con un nome e dai a ogni uscita il suo: altoparlante, cavo, USB, ogni dispositivo Bluetooth. Collega, e Pegel carica quello giusto.",
-     "fr": "Enregistrez tout le son sous un nom et donnez à chaque sortie le sien : haut-parleur, filaire, USB, chaque appareil Bluetooth. Branchez, et Pegel charge le bon."
+     "en": "Save the whole sound under a name and give each output its own: speaker, wired, USB, every Bluetooth device. Plug in or connect, and Pegel loads the right one. Switch back, and each output returns with the sound you left it with.",
+     "de": "Speichere den ganzen Klang unter einem Namen und gib jedem Ausgang seinen eigenen: Lautsprecher, Kabel, USB, jedes Bluetooth-Gerät. Einstecken oder verbinden – Pegel lädt das passende Profil. Wechselst du zurück, kommt jeder Ausgang mit dem Klang wieder, mit dem du ihn verlassen hast.",
+     "es": "Guarda todo el sonido con un nombre y da a cada salida el suyo: altavoz, cable, USB, cada dispositivo Bluetooth. Conecta, y Pegel carga el adecuado. Al volver, cada salida recupera el sonido con el que la dejaste.",
+     "it": "Salva l'intero suono con un nome e dai a ogni uscita il suo: altoparlante, cavo, USB, ogni dispositivo Bluetooth. Collega, e Pegel carica quello giusto. Quando torni, ogni uscita ritrova il suono con cui l'avevi lasciata.",
+     "fr": "Enregistrez tout le son sous un nom et donnez à chaque sortie le sien : haut-parleur, filaire, USB, chaque appareil Bluetooth. Branchez, et Pegel charge le bon. Revenez-y, et chaque sortie retrouve le son avec lequel vous l'avez quittée."
     }
    },
    {

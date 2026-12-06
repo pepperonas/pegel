@@ -20,7 +20,7 @@ Files in the current release:
 
 - **Ten bands, half-decibel steps** — From 31 Hz to 16 kHz, ±12 dB each, with a curve above the sliders that shows what you are doing. 22 presets to start from, and your own next to them.
 - **Bass, loudness, virtualizer** — Each with one strength slider. Loudness pushes its gain into a limiter, so a boost gets denser instead of clipping. Reverb and balance are there when you want them.
-- **Profiles that follow your headphones** — Save the whole sound under a name and give each output its own: speaker, wired, USB, every Bluetooth device. Plug in or connect, and Pegel loads the right one.
+- **Profiles that follow your headphones** — Save the whole sound under a name and give each output its own: speaker, wired, USB, every Bluetooth device. Plug in or connect, and Pegel loads the right one. Switch back, and each output returns with the sound you left it with.
 - **Honest about what it reaches** — Without root, an equalizer reaches the global mix and the players that announce their audio. Pegel uses both, and one line at the top always says what it is attached to right now.
 - **Backup and sharing** — All profiles, presets and settings in one JSON file — and back. A single profile travels as a `.pegel` file to anyone who has the app.
 - **Nothing but sound** — No ads, no analytics, no account, no paid version. The app goes online for one thing only — its own, checksum-verified updates — and even that can be switched off.
